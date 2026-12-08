@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Write the odd prime p = 2m + 1. The inclusive endpoint is (m + 1)², and its difference from p is m². Oddness excludes the prime 2.",
+      "clause": "laurent-summands",
+      "conclusion": "Each integer j contributes x^j(1−x^j)^(n+j).",
+      "definitions": "A Hahn single at exponent j with coefficient 1 is the Laurent monomial x^j.",
+      "dependencies": "The target imports Mathlib only. The proof uses the pinned TrureTuring divisor formula and the coefficient identity for the Hahn-series sum.",
+      "hypotheses": "All natural p that are prime and odd. This implies a positive row index.",
+      "nonvacuity": "The odd prime p = 3 has column 3 in a row ending at column 4.",
+      "quantifiers": "All natural p that are prime and odd. This implies a positive row index.",
+      "scope_and_credit": "Paul D. Hanna added COMMENT (C.10) in revision 2 on 21 December 2025. Haobo Ma and Wenlin Zhang proved it in version 4, §4, Corollary 4, p. 4. The pinned TrureTuring theorem divisor_formula supplies the positive-column formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Write the odd prime p = 2m + 1. The inclusive endpoint is (m + 1)², and its difference from p is m². Oddness excludes the prime 2.",
+      "clause": "signed-coefficient",
+      "conclusion": "The pinned coefficient_finite theorem gives finite support. The identity coeff_hsum identifies the sum with the coefficient of the Laurent series.",
+      "definitions": "Column k is the coefficient at exponent −k of the formal Laurent expansion at zero of the bilateral sum.",
+      "dependencies": "The target imports Mathlib only. The proof uses the pinned TrureTuring divisor formula and the coefficient identity for the Hahn-series sum.",
+      "hypotheses": "All natural p that are prime and odd. This implies a positive row index.",
+      "nonvacuity": "The odd prime p = 3 has column 3 in a row ending at column 4.",
+      "quantifiers": "All natural p that are prime and odd. This implies a positive row index.",
+      "scope_and_credit": "Paul D. Hanna added COMMENT (C.10) in revision 2 on 21 December 2025. Haobo Ma and Wenlin Zhang proved it in version 4, §4, Corollary 4, p. 4. The pinned TrureTuring theorem divisor_formula supplies the positive-column formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Write the odd prime p = 2m + 1. The inclusive endpoint is (m + 1)², and its difference from p is m². Oddness excludes the prime 2.",
+      "clause": "odd-prime-diagonal",
+      "conclusion": "The diagonal entry T(p,p) equals positive 2.",
+      "definitions": "Nat.Prime and Odd express primality and oddness. The same p is the row and column.",
+      "dependencies": "The target imports Mathlib only. The proof uses the pinned TrureTuring divisor formula and the coefficient identity for the Hahn-series sum.",
+      "hypotheses": "All natural p that are prime and odd. This implies a positive row index.",
+      "nonvacuity": "The odd prime p = 3 has column 3 in a row ending at column 4.",
+      "quantifiers": "All natural p that are prime and odd. This implies a positive row index.",
+      "scope_and_credit": "Paul D. Hanna added COMMENT (C.10) in revision 2 on 21 December 2025. Haobo Ma and Wenlin Zhang proved it in version 4, §4, Corollary 4, p. 4. The pinned TrureTuring theorem divisor_formula supplies the positive-column formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd4c19ecdc494b9fdfeefd3473b7b6d9a8e25c906b4334a220eefeacb3b2f192",
+  "repository": "lean4human/L4H-20261208-091606-2443-HannaA391810OddPrimeDiagonal",
+  "reviewer_operation": "site-review-Shbvyj7XslIxUj0lSUusOcS54KzSTSVRE9yeIWXvL9s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both frozen language versions preserve the bilateral expansion, the signed column convention, the inclusive row endpoint, the full odd-prime domain and the equality at (p,p). The diagonal lies in the row for every p in that domain. The frozen Lean proposition computes the same coefficient at every such p.",
+  "source_digest": "f78decd065abb0074460a48111e96e4804f83f24032f63ab24b334fb29c2f5b0",
+  "target_id": "proposition"
+}

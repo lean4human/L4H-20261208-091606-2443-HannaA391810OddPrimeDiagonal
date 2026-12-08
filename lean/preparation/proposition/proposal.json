@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer \\(n\\), let \\(S_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j}\\) be the formal Laurent series expanded at zero.",
+      "id": "laurent-summands",
+      "lean_fragment": "let monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the column indices \\(0\\le k\\le\\lfloor(n+1)/2\\rfloor^2\\) in row \\(n\\), set \\(T(n,k)=[x^{-k}]S_n(x)\\).",
+      "id": "signed-coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every odd prime \\(p\\),\n\n\\[T(p,p)=2.\\]",
+      "id": "odd-prime-diagonal",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → Odd p → T p p = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe044b099590f23ad2d72865cf8b6a49976fee81",
+  "reading": {
+    "en": {
+      "contribution": "Each odd-prime diagonal entry is 2. The divisors 1 and p each contribute +1 in the divisor formula.",
+      "credit": "Paul D. Hanna added COMMENT (C.10) in revision 2 on 21 December 2025. Haobo Ma and Wenlin Zhang proved it in version 4, §4, Corollary 4, p. 4. The pinned TrureTuring theorem divisor_formula supplies the positive-column formula.",
+      "motivation": "The row and column of the diagonal entry are indexed by the same odd prime.",
+      "statement": "For each positive integer \\(n\\), let \\(S_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j}\\) be the formal Laurent series expanded at zero. For the column indices \\(0\\le k\\le\\lfloor(n+1)/2\\rfloor^2\\) in row \\(n\\), set \\(T(n,k)=[x^{-k}]S_n(x)\\).\n\nProve that for every odd prime \\(p\\),\n\n\\[T(p,p)=2.\\]",
+      "title": "Hanna’s Odd-Prime Diagonal Formula (OEIS A391810, C.10)"
+    },
+    "zh": {
+      "contribution": "每个奇素数的对角系数都等于 2。因子公式中，1 与 p 各贡献 +1。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版加入 C.10。Haobo Ma 与 Wenlin Zhang 在第 4 版第 4 页推论 4 给出完整书面证明。固定 TrureTuring 声明 divisor_formula 给出正列的因子公式。",
+      "motivation": "Hanna 的 Laurent 系数三角形中，C.10 关注行和列都取同一个奇素数的对角项。",
+      "statement": "对每个正整数 \\(n\\)，令 \\(S_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j}\\) 为在零处展开的形式 Laurent 级数。对于第 \\(n\\) 行的列下标 \\(0\\le k\\le\\lfloor(n+1)/2\\rfloor^2\\)，定义 \\(T(n,k)=[x^{-k}]S_n(x)\\)。\n\n证明对每个奇素数 \\(p\\)，都有\n\n\\[T(p,p)=2.\\]",
+      "title": "Hanna 的奇素数对角线公式（OEIS A391810，C.10）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091606-2443-HannaA391810OddPrimeDiagonal",
+  "review_scope": {
+    "boundary_cases": "Write the odd prime p = 2m + 1. The inclusive endpoint is (m + 1)², and its difference from p is m². Oddness excludes the prime 2.",
+    "correspondence": {
+      "conclusion": "The diagonal entry T(p,p) equals positive 2.",
+      "correspondence": "The upstream coefficient_finite theorem ensures the finite-support sum computes the coefficient of the bilateral series, and the odd-prime bound places p in the source row.",
+      "definitions": "Column k is the coefficient at exponent −k of the formal Laurent expansion at zero of the bilateral sum.",
+      "hypotheses": "All natural p that are prime and odd. This implies a positive row index.",
+      "reviewer": "site-review-Shbvyj7XslIxUj0lSUusOcS54KzSTSVRE9yeIWXvL9s",
+      "scope": "Entire COMMENT (C.10). COMMENT (C.11) covers next-prime vanishing and first-zero location.",
+      "source_statement": "Paul D. Hanna, OEIS A391810 revision 39 (3 February 2026), NAME, row-range comment, FORMULA (1), and COMMENT (C.10)."
+    },
+    "dependencies": "The target imports Mathlib only. The proof uses the pinned TrureTuring divisor formula and the coefficient identity for the Hahn-series sum.",
+    "domains": "Natural numbers for row and column, integer summation indices and exponents, rational Laurent-series coefficients.",
+    "nonvacuity": "The odd prime p = 3 has column 3 in a row ending at column 4.",
+    "preparer": "site-publication-fe044b099590f23ad2d72865cf8b6a49976fee81",
+    "reviewer": "site-review-Shbvyj7XslIxUj0lSUusOcS54KzSTSVRE9yeIWXvL9s",
+    "source_sha256": "f78decd065abb0074460a48111e96e4804f83f24032f63ab24b334fb29c2f5b0",
+    "target_digest": "4c114a65c343050b9531821ff8da4b81f2c49864c9cf1b36c70b597b8e68aa49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A391810, revision 39 (3 February 2026), COMMENT (C.10) T(p,p) = 2 for odd prime p.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed (C.10) in OEIS A391810 revision 2. Haobo Ma and Wenlin Zhang proved it for every odd prime in version 4, Corollary 4. The Lean proof specializes the general TrureTuring divisor formula at the two divisors of p.",
+    "revision": "fe044b099590f23ad2d72865cf8b6a49976fee81",
+    "sha256": "f78decd065abb0074460a48111e96e4804f83f24032f63ab24b334fb29c2f5b0"
+  },
+  "source_digest": "f78decd065abb0074460a48111e96e4804f83f24032f63ab24b334fb29c2f5b0",
+  "sources": {
+    "README.md": {
+      "sha256": "f78decd065abb0074460a48111e96e4804f83f24032f63ab24b334fb29c2f5b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\nimport Mathlib.Data.Nat.Prime.Defs\n\nopen scoped BigOperators\n\n/-- OEIS A391810 COMMENT (C.10), with the formal Laurent expansion at zero. -/\ndef wishpool_target_prop : Prop :=\n  let monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1\n  let T (n k : ℕ) : ℚ :=\n    ∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n  ∀ p : ℕ, Nat.Prime p → Odd p → T p p = 2\n",
+    "state": "preparing",
+    "target_digest": "4c114a65c343050b9531821ff8da4b81f2c49864c9cf1b36c70b597b8e68aa49"
+  },
+  "target_id": "proposition"
+}
