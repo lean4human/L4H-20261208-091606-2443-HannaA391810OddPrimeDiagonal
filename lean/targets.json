@@ -24,6 +24,30 @@
           "value": "这条公式给出 Laurent 系数三角形在每个奇素数处的对角项。素数的两个正因数各贡献 +1。"
         }
       },
+      "review": {
+        "boundary_cases": "Write the odd prime p = 2m + 1. The inclusive endpoint is (m + 1)², and its difference from p is m². Oddness excludes the prime 2.",
+        "correspondence": {
+          "conclusion": "The diagonal entry T(p,p) equals positive 2.",
+          "correspondence": "The upstream coefficient_finite theorem ensures the finite-support sum computes the coefficient of the bilateral series, and the odd-prime bound places p in the source row.",
+          "definitions": "Column k is the coefficient at exponent −k of the formal Laurent expansion at zero of the bilateral sum.",
+          "hypotheses": "All natural p that are prime and odd. This implies a positive row index.",
+          "reviewer": "site-review-Shbvyj7XslIxUj0lSUusOcS54KzSTSVRE9yeIWXvL9s",
+          "scope": "Entire COMMENT (C.10). COMMENT (C.11) covers next-prime vanishing and first-zero location.",
+          "source_statement": "Paul D. Hanna, OEIS A391810 revision 39 (3 February 2026), NAME, row-range comment, FORMULA (1), and COMMENT (C.10)."
+        },
+        "dependencies": "The target imports Mathlib only. The proof uses the pinned TrureTuring divisor formula and the coefficient identity for the Hahn-series sum.",
+        "domains": "Natural numbers for row and column, integer summation indices and exponents, rational Laurent-series coefficients.",
+        "evidence": {
+          "audit_sha256": "0fb6be5b7e7b0e07db7b5db83bf6df675d579f3ca343b66b97b680fef93bc9d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd4c19ecdc494b9fdfeefd3473b7b6d9a8e25c906b4334a220eefeacb3b2f192"
+        },
+        "nonvacuity": "The odd prime p = 3 has column 3 in a row ending at column 4.",
+        "preparer": "site-publication-fe044b099590f23ad2d72865cf8b6a49976fee81",
+        "reviewer": "site-review-Shbvyj7XslIxUj0lSUusOcS54KzSTSVRE9yeIWXvL9s",
+        "source_sha256": "f78decd065abb0074460a48111e96e4804f83f24032f63ab24b334fb29c2f5b0",
+        "target_digest": "4c114a65c343050b9531821ff8da4b81f2c49864c9cf1b36c70b597b8e68aa49"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "fe044b099590f23ad2d72865cf8b6a49976fee81",
         "sha256": "f78decd065abb0074460a48111e96e4804f83f24032f63ab24b334fb29c2f5b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4c114a65c343050b9531821ff8da4b81f2c49864c9cf1b36c70b597b8e68aa49"
     }
   }
